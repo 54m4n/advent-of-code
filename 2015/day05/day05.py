@@ -49,10 +49,20 @@ print(isok)
 #--2--
 print('--2--')
 
-words=['qjhvhtzxzqqjkmpb']
+c=0
 
 for i in range(len(words)):
-    for j in range(len(words[i])-1):
-        doubletter=words[i][j:j+2:1]        
-        if words[i].count(doubletter)>=2:
-            print(f'{doubletter} ok')
+    doubletter=False
+    threeletter=False
+    for j in range(len(words[i])-1):              
+        try:  
+            if words[i][j:j+3:1][0]==words[i][j:j+3:1][2] and words[i][j:j+3:1][0]!=words[i][j:j+3:1][1]:
+                threeletter=True
+        except:
+            pass
+        if words[i].count(words[i][j:j+2:1])>=2:
+            doubletter=True
+    if doubletter==True and threeletter==True:
+        c=c+1
+        
+print(c)

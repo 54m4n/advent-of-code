@@ -44,3 +44,15 @@ for i in range(len(words)):
         isok=isok+1
     
 print(isok)
+
+
+#--2--
+print('--2--')
+
+words=['qjhvhtzxzqqjkmpb']
+
+for i in range(len(words)):
+    for j in range(len(words[i])-1):
+        doubletter=words[i][j:j+2:1]        
+        if words[i].count(doubletter)>=2:
+            print(f'{doubletter} ok')

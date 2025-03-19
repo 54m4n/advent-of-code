@@ -18,28 +18,29 @@ f.close()
 vowels=['a','e','i','o','u']
 
 
-s="asdkfjasf22jj2f"
-
-print(s.count('a'))
-
-
 
 #--1--
 print('--1--')
 t=0
 
+isok=0
 
 for i in range(len(words)):
-    vcount=0
-    j=0
-    while vcount<3 and j<len(words[i]):
-        if words[i][j] in vowels:
-            vcount=vcount+vowels.count(words[i][j])
-        j=j+1
+    nice=False
+    vowelcount=0
+    doublecount=False
+    noletters=False
+    actword=words[i]
+    for j in range(len(actword)):
+        if j<len(actword)-1:
+            if actword[j]==actword[j+1]:
+                doublecount=True
+        vowelcount=vowelcount+vowels.count(actword[j])
+
+    if 'ab' not in actword and 'cd' not in actword and 'pq' not in actword and 'xy' not in actword:
+        noletters=True
+
+    if vowelcount>=3 and doublecount==True and noletters==True:
+        isok=isok+1
     
-    
-
-
-        
-        
-
+print(isok)

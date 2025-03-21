@@ -47,9 +47,9 @@ for i in range(1000):
         tmp.append("X")
     matrix.append(tmp)
 
+br=0
 
 for i in range(len(lights)):
-
     actstate=lights[i][0]
     row1=lights[i][1]
     col1=lights[i][2]
@@ -74,4 +74,8 @@ for i in range(len(matrix)):
     o=o+matrix[i].count('O')
 print(o)
 
+#--2--
+print('--2--')
+
+#13396307   <-  too low
 

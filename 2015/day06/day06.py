@@ -1,3 +1,4 @@
+
 import os
 import platform
 
@@ -133,3 +134,46 @@ print(s)
 #13396307   <-  too low
 #14110788
 #7981601    <-  too low (faszom tudja miert probaltam be...)
+
+
+
+
+
+'''
+
+CGPT optimalization
+
+import numpy as np
+import re
+
+# Init
+grid = np.zeros((1000, 1000), dtype=int)
+
+# Input fájl
+with open("[PATH]day06-input.txt") as f:
+    lines = f.readlines()
+
+for line in lines:
+    # Állapot + koordináták kiszedése regex-szel
+    if "turn on" in line:
+        cmd = "on"
+    elif "turn off" in line:
+        cmd = "off"
+    else:
+        cmd = "toggle"
+
+    coords = list(map(int, re.findall(r'\d+', line)))
+    x1, y1, x2, y2 = coords
+
+    # Művelet végrehajtása numpy slicing-gel
+    if cmd == "on":
+        grid[y1:y2+1, x1:x2+1] += 1
+    elif cmd == "off":
+        grid[y1:y2+1, x1:x2+1] -= 1
+        grid = np.clip(grid, 0, None)  # Brightness nem lehet negatív
+    else:  # toggle
+        grid[y1:y2+1, x1:x2+1] += 2
+
+# Összes fényerő kiszámítása
+print(np.sum(grid))
+'''

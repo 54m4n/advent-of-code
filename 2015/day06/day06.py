@@ -47,7 +47,7 @@ for i in range(1000):
         tmp.append("X")
     matrix.append(tmp)
 
-br=0
+
 
 for i in range(len(lights)):
     actstate=lights[i][0]
@@ -77,5 +77,59 @@ print(o)
 #--2--
 print('--2--')
 
-#13396307   <-  too low
 
+matrix=[]
+for i in range(1000):
+    tmp=[]
+    for j in range(1000):
+        tmp.append('X')
+    matrix.append(tmp)
+
+matrix2=[]
+for i in range(1000):
+    tmp=[]
+    for j in range(1000):
+        tmp.append(0)
+    matrix2.append(tmp)
+
+
+
+
+
+
+br=0
+
+for i in range(len(lights)):
+    actstate=lights[i][0]
+    row1=lights[i][1]
+    col1=lights[i][2]
+    row2=lights[i][3]
+    col2=lights[i][4]
+    for j in range(row1,row2+1):
+        for k in range(col1,col2+1):
+            if actstate=="T":
+                matrix2[j][k]+=2
+            elif actstate=="O":
+                matrix2[j][k]+=1
+            else:
+                matrix2[j][k]=max(0,matrix2[j][k]-1)
+
+o=0
+
+for i in range(len(matrix)):
+    o=o+matrix[i].count('O')
+print(o)
+
+
+s=0
+for i in range(len(matrix2)):
+    for j in range(len(matrix2[i])):
+        s=s+matrix2[i][j]
+
+
+print(s)
+
+
+#13396307   <-  too low
+#14110788
+#7981601    <-  too low (faszom tudja miert probaltam be...)

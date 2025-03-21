@@ -8,6 +8,7 @@ else:
 
 path=os.path.dirname(__file__)
 
+
 lights=[]
 
 f=open(f'{path}{os.sep}day06-input.txt')
@@ -38,12 +39,7 @@ f.close()
 #creating a multidimensional matrix to store the leds
 #ex.: ['O', 887, 9, 959, 629]
 
-
-
-
 matrix=[]
-
-
 
 for i in range(1000):
     tmp=[]
@@ -52,42 +48,30 @@ for i in range(1000):
     matrix.append(tmp)
 
 
-
 for i in range(len(lights)):
+
     actstate=lights[i][0]
-    fromrow=lights[i][1]
-    torow=lights[i][3]
-    fromcol=lights[i][2]
-    tocol=lights[i][4]
-    for j in range(fromrow,torow,1):        
-        for k in range(fromcol,tocol,1):
+    row1=lights[i][1]
+    col1=lights[i][2]
+    row2=lights[i][3]
+    col2=lights[i][4]
+    for j in range(row1,row2+1,1):        
+        for k in range(col1,col2+1,1):
             if actstate=="T":
                 if matrix[j][k]=="O":
                     matrix[j][k]="X"
                 else:
                     matrix[j][k]="O"
-            elif actstate=="O" and matrix[j][k]=="X":
+            elif actstate=="O":
                 matrix[j][k]="O"
             else:
                 matrix[j][k]="X"
-            
-#5365958    <- too high
-#936444     <- too high
-#293938     <- too low
-#380849     <- not the right
-#354968     <- not the right
+
 
 o=0
-x=0
-t=0
 
 for i in range(len(matrix)):
     o=o+matrix[i].count('O')
-    x=x+matrix[i].count('X')
-    t=t+matrix[i].count('T')
-
 print(o)
 
-print(x)
-print(t)
-print(o+x)
+

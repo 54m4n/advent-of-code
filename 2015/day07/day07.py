@@ -70,6 +70,8 @@ for i in range(len(wire)):
 
 print('--------')
 
+print(mathops)
+
 actvar=str(mathops[0]).split('=')[0]
 actval=str(mathops[0]).split('=')[1]
 sum=0
@@ -87,7 +89,7 @@ else:
 
 i=0
 ok=0
-for j in range(100):    
+for j in range(10):    
     while actvar not in wire[i][:-2] and i<len(wire)-1:
         i=i+1    
     
@@ -118,7 +120,7 @@ for j in range(100):
     if ok==2:
         print(f'evalthis---- {equation[i]}')
         if False in map(lambda x: wire[i][len(wire[i])-1] in x, vars):
-            vars.append([wire[i][len(wire[i])-1],818])
+            vars.append([wire[i][len(wire[i])-1],i])
 
     actvar=wire[i][len(wire[i])-1]
         

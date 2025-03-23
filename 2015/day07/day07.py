@@ -49,6 +49,7 @@ jx AND jz -> ka
 lf RSHIFT 2 -> lg
 '''
 equation=[]
+mathops=[]
 
 for i in range(len(wire)):
     if 'AND' in wire[i]:
@@ -63,11 +64,10 @@ for i in range(len(wire)):
         equation.append(f'{str(wire[i][len(wire[i])-1])}={str(wire[i][0])}>>{str(wire[i][2])}')
     elif 'AND' or 'OR' or 'NOT' or 'RSHIFT' or 'LSHIFT' not in wire[i]:
         equation.append(f'{wire[i][len(wire[i])-1]}={wire[i][0]}')
-    
-    
+        if wire[i][0].isnumeric():
+            mathops.append(i)
+
 print(equation[0])
 
 
-s='10+20'        
-
-print(f'{eval(s)}')
+print(mathops)

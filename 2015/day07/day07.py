@@ -74,13 +74,55 @@ actvar=str(mathops[0]).split('=')[0]
 actval=str(mathops[0]).split('=')[1]
 sum=0
 
+vars=[[actvar,actval]]
+
+'''    
+y = 44
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+if True in map(lambda x: y in x, matrix):
+    print("Found")
+else:
+    print("There is no {} in the given matrix".format(y))
+'''
 
 i=0
-
-for j in range(10):
+ok=0
+for j in range(100):    
     while actvar not in wire[i][:-2] and i<len(wire)-1:
-        #print(str(equation[i]).split('=')[1])
-        i=i+1
-    actvar=str(equation[i]).split('=')[0]
-    print(i,equation[i])
+        i=i+1    
     
+    if 'AND' or 'OR' in wire[i]:
+        first=wire[i][0]
+        second=wire[i][2]
+        if True in map(lambda x: first in x, vars):
+            ok=ok+1
+        elif True in map(lambda x: second in x, vars):
+            ok=ok+1
+        else:
+            ok=0
+    if 'NOT' in wire[i]:
+        first=wire[i][1]
+        if True in map(lambda x: first in x, vars):
+            ok=2
+    elif 'RSHIFT' in wire[i]:
+        first=wire[i][0]
+        if True in map(lambda x: first in x, vars):
+            ok=2
+    elif 'LSHIFT' in wire[i]:
+        first=wire[i][0]
+        if True in map(lambda x: first in x, vars):
+            ok=2
+    else:
+        ok=0
+        
+    if ok==2:
+        print(f'evalthis---- {equation[i]}')
+        if False in map(lambda x: wire[i][len(wire[i])-1] in x, vars):
+            vars.append([wire[i][len(wire[i])-1],818])
+
+    actvar=wire[i][len(wire[i])-1]
+        
+    print(f'equation: {equation[i]}')
+    i=0
+    
+print(vars)

@@ -69,4 +69,5 @@ for k in range(2):
 
 '''
 TODO: nem lesz ez rossz, csak kezdeni kell valamit a szajbabaszott actresult valtozoval, hogy ne fassagot helyeettesitsen be a masodik korben
+vaaaaaaagy ugy kell majd megkurni, hogy az elso pl dr valtozot mindenhol lecserelni aztan kitorolni a faszba es igy tovabb
 '''

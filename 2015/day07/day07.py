@@ -44,7 +44,6 @@ for l  in f:
 
 f.close()
 
-print(equations[0])
 
 '''
 NOT: ['dr', '~', 'dq']  
@@ -53,26 +52,21 @@ OR/AND: ['dr', '|&', 'dq']
 
 '''
 
-'''
-for i in range(len(equations)):
-    if True in map(lambda x: equations[i][0] in x, values):
-        print(equations[i])
-'''
+e=[]
 
-
-egy=['aa', 'x', '>>', '5']
-ketto=['ac', 'aa', '&', 'z']
-
-print(egy)
-print(ketto)
-
-ketto.pop(1)
-
-print(ketto)
-ketto.insert(1,')')
-print(ketto)
+for k in range(2):
+    print('################################################')
+    for i in range(len(equations)):
+        actresult=equations[i][0]
+        acteq='('+''.join(equations[i][1:])+')'
+        for j in range(len(equations)):
+            if j!=i:
+                if actresult in equations[j]:
+                    actindex=equations[j].index(actresult)
+                    equations[j].pop(actindex)            
+                    equations[j].insert(actindex,acteq)
+                    print(actresult,equations[j])
 
 '''
-aktindex=ketto.index('aa')
-for i in range(1,(len(ketto),1)):
-'''    
+TODO: nem lesz ez rossz, csak kezdeni kell valamit a szajbabaszott actresult valtozoval, hogy ne fassagot helyeettesitsen be a masodik korben
+'''

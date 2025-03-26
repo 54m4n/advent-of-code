@@ -26,25 +26,53 @@ values=[]
 
 for l  in f:
     if 'NOT' in l:
-        equations.append(f'{str(l.split()[3])}=~{l.split()[1]}')
+        equations.append([l.split()[3],'~',l.split()[1]])
     elif 'OR' in l:
-        equations.append(f'{str(l.split()[4])}={l.split()[0]}|{l.split()[2]}')
+        equations.append([l.split()[4],l.split()[0],'|',l.split()[2]])
     elif 'AND' in l:
-        equations.append(f'{str(l.split()[4])}={l.split()[0]}&{l.split()[2]}')
+        equations.append([l.split()[4],l.split()[0],'&',l.split()[2]])
     elif 'RSHIFT' in l:
-        equations.append(f'{str(l.split()[4])}={l.split()[0]}>>{l.split()[2]}')
+        equations.append([l.split()[4],l.split()[0],'>>',l.split()[2]])
     elif 'LSHIFT' in l:
-        equations.append(f'{str(l.split()[4])}={l.split()[0]}<<{l.split()[2]}')
+        equations.append([l.split()[4],l.split()[0],'<<',l.split()[2]])
     else:
-        equations.append(f'{str(l.split()[2])}={l.split()[0]}')
+        if l.split()[0].isnumeric():
+            values.append([l.split()[2],l.split()[0]])
+            equations.append([l.split()[2],l.split()[0]])
+        else:
+            equations.append([l.split()[2],l.split()[0]])
 
 f.close()
 
+print(equations[0])
+
 '''
-dr=~dq  
-ac=z&aa 
-dj=~di  
-iu=is|it
-dm=de&dk
+NOT: ['dr', '~', 'dq']  
+OR/AND: ['dr', '|&', 'dq'] 
+0
+
 '''
 
+'''
+for i in range(len(equations)):
+    if True in map(lambda x: equations[i][0] in x, values):
+        print(equations[i])
+'''
+
+
+egy=['aa', 'x', '>>', '5']
+ketto=['ac', 'aa', '&', 'z']
+
+print(egy)
+print(ketto)
+
+ketto.pop(1)
+
+print(ketto)
+ketto.insert(1,')')
+print(ketto)
+
+'''
+aktindex=ketto.index('aa')
+for i in range(1,(len(ketto),1)):
+'''    

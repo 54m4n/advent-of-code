@@ -51,27 +51,35 @@ OR/AND: ['dr', '|&', 'dq']
 0
 '''
 
-print(equations[0])
-print(equations[1])
-print(equations[2])
+equations2=[]
 
-
-for i in range(len(equations)):
+for i in range(len(equations)-300):
     actresult=equations[i][0]
     acteq=equations[i][1:]
+    acteq.insert(0,'(')
+    acteq.insert(len(acteq),')')
     for j in range(len(equations)):
         if j!=i:
             if actresult in equations[j]:
                 actindex=equations[j].index(actresult)
-                equations[j].pop(actindex)            
-                equations[j].extend(actindex,acteq)
+                equations[j].pop(actindex)
+                for k in range(len(acteq)):
+                    equations[j].insert(actindex,acteq[k])
+                    actindex=actindex+1
                 print(actresult,equations[j])
+                
+
 
 '''
 TODO: nem lesz ez rossz, csak kezdeni kell valamit a szajbabaszott actresult valtozoval, hogy ne fassagot helyeettesitsen be a masodik korben
 vaaaaaaagy ugy kell majd megkurni, hogy az elso pl dr valtozot mindenhol lecserelni aztan kitorolni a faszba es igy tovabb
 '''
 
-print(equations[0])
-print(equations[1])
-print(equations[2])
+print('---------------')
+
+print(equations[0],len(equations))
+
+
+'''
+print(equations2[0],len(equations2))
+'''

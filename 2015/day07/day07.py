@@ -52,12 +52,11 @@ OR/AND: ['dr', '|&', 'dq']
 '''
 
 equations2=[]
+
 i=0
 c=0
-while len(equations)>1:
+while len(equations)>300:
     actresult=equations[i][0]
-    print(c,len(equations))
-    c=c+1
     acteq=equations[i][1:]
     acteq.insert(0,'(')
     acteq.insert(len(acteq),')')
@@ -69,7 +68,7 @@ while len(equations)>1:
                 for k in range(len(acteq)):
                     equations[j].insert(actindex,acteq[k])
                     actindex=actindex+1
-                #print(actresult,equations[j])
+                print(actresult,equations[j])
     equations.pop(i)
     
 '''

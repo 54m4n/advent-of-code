@@ -62,13 +62,9 @@ for i in range(len(equations)-300):
         if j!=i:
             if actresult in equations[j]:
                 actindex=equations[j].index(actresult)
-                equations[j].pop(actindex)
-                for k in range(len(acteq)):
-                    equations[j].insert(actindex,acteq[k])
-                    actindex=actindex+1
+                equations[j].pop(actindex)            
+                equations[j].insert(actindex,acteq)
                 print(actresult,equations[j])
-                
-
 
 '''
 TODO: nem lesz ez rossz, csak kezdeni kell valamit a szajbabaszott actresult valtozoval, hogy ne fassagot helyeettesitsen be a masodik korben

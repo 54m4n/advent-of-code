@@ -49,25 +49,29 @@ f.close()
 NOT: ['dr', '~', 'dq']  
 OR/AND: ['dr', '|&', 'dq'] 
 0
-
 '''
 
-e=[]
+print(equations[0])
+print(equations[1])
+print(equations[2])
 
-for k in range(2):
-    print('################################################')
-    for i in range(len(equations)):
-        actresult=equations[i][0]
-        acteq='('+''.join(equations[i][1:])+')'
-        for j in range(len(equations)):
-            if j!=i:
-                if actresult in equations[j]:
-                    actindex=equations[j].index(actresult)
-                    equations[j].pop(actindex)            
-                    equations[j].insert(actindex,acteq)
-                    print(actresult,equations[j])
+
+for i in range(len(equations)):
+    actresult=equations[i][0]
+    acteq='('+''.join(equations[i][1:])+')'
+    for j in range(len(equations)):
+        if j!=i:
+            if actresult in equations[j]:
+                actindex=equations[j].index(actresult)
+                equations[j].pop(actindex)            
+                equations[j].insert(actindex,acteq)
+                print(actresult,equations[j])
 
 '''
 TODO: nem lesz ez rossz, csak kezdeni kell valamit a szajbabaszott actresult valtozoval, hogy ne fassagot helyeettesitsen be a masodik korben
 vaaaaaaagy ugy kell majd megkurni, hogy az elso pl dr valtozot mindenhol lecserelni aztan kitorolni a faszba es igy tovabb
 '''
+
+print(equations[0])
+print(equations[1])
+print(equations[2])

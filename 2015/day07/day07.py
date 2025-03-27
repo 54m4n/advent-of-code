@@ -58,13 +58,13 @@ print(equations[2])
 
 for i in range(len(equations)):
     actresult=equations[i][0]
-    acteq='('+''.join(equations[i][1:])+')'
+    acteq=equations[i][1:]
     for j in range(len(equations)):
         if j!=i:
             if actresult in equations[j]:
                 actindex=equations[j].index(actresult)
                 equations[j].pop(actindex)            
-                equations[j].insert(actindex,acteq)
+                equations[j].extend(actindex,acteq)
                 print(actresult,equations[j])
 
 '''

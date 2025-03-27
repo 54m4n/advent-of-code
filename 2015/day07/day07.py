@@ -5,7 +5,6 @@ if platform.system()=="Windows":
     os.system('cls')
 else:
     os.system('clear')
-<<<<<<< HEAD
     
     
 '''     
@@ -16,19 +15,6 @@ Operator	Description	    Syntax
 ^	        Bitwise XOR	    x ^ y
 >>	        Bitwise Rshift	x>>
 <<	        Bitwise Lshift	x<<
-=======
-'''
-x=123
-y=456
-d=x&y
-e=x|y
-f=x<<2
-g=y>>2
-h=~x&0xFFFF
-i=~y&0xFFFF
-
-print(d, e, f, g, h, i)
->>>>>>> ea92146 (00)
 '''        
 
 path=os.path.dirname(__file__)
@@ -39,7 +25,6 @@ equations=[]
 values=[]
 
 for l  in f:
-<<<<<<< HEAD
     if 'NOT' in l:
         equations.append([l.split()[3],'~',l.split()[1]])
     elif 'OR' in l:
@@ -86,21 +71,3 @@ for k in range(2):
 TODO: nem lesz ez rossz, csak kezdeni kell valamit a szajbabaszott actresult valtozoval, hogy ne fassagot helyeettesitsen be a masodik korben
 vaaaaaaagy ugy kell majd megkurni, hogy az elso pl dr valtozot mindenhol lecserelni aztan kitorolni a faszba es igy tovabb
 '''
-=======
-    print(l.split())
-    #wire.append(l.split())
-f.close()
-
-'''
-NOT dq -> dr
-kg OR kf -> kh
-ep OR eo -> eq
-44430 -> b
-NOT gs -> gt
-dd OR do -> dp
-eg AND ei -> ej
-y AND ae -> ag
-jx AND jz -> ka
-lf RSHIFT 2 -> lg
-'''
->>>>>>> ea92146 (00)

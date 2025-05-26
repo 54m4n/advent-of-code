@@ -54,3 +54,5 @@ for keres, csere in equations.items():
 f2=open(f'{path}{os.sep}teszt3.txt','w')    
 f2.write(str(equations))
 f2.close()
+
+#gecilassu, nemjo... fos. TODO: megprobalom majd, hogy amit lehet azt megoldok es kikurom a dict-bol, hatha ugy rovidebb lesz, faszomse tudja..

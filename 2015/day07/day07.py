@@ -56,7 +56,7 @@ equations2=[]
 
 f2=open(f'{path}{os.sep}test2.txt','w')
 i=0
-while i<len(equations)-330:
+while i<len(equations):
     print(len(equations))
     keres=equations[i][0]
     csere=" ".join(equations[i][1:len(equations[i])])    

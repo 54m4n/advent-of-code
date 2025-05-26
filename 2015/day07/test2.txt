@@ -1,0 +1,16 @@
+dp&(~dq) -> ds
+(kg|kf)<<1 -> lb
+(ep|eo)<<1 -> fk
+(44430)>>5 -> f
+(44430)>>3 -> e
+(44430)|n -> o
+(44430)>>2 -> d
+(44430)&n -> p
+(44430)>>1 -> v
+gr&(~gs) -> gu
+(dd|do)&(~dq) -> ds
+dy&(eg&ei) -> el
+dy|(eg&ei) -> ek
+~(y&ae) -> ah
+jp&(jx&jz) -> kc
+jp|(jx&jz) -> kb

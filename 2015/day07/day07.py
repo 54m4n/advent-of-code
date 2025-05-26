@@ -44,16 +44,35 @@ for l  in f:
 
 f.close()
 
-print(equations[0])
-print(equations[1])
-print(equations[2])
-print(equations[3])
+'''
+['dr', '~', 'dq']      
+['kh', 'kg', '|', 'kf']
+['eq', 'ep', '|', 'eo']
+['b', '44430']
+'''
 
+print('-----------------')
+equations2=[]
 
-print('---------')
+f2=open(f'{path}{os.sep}test2.txt','w')
+i=0
+while i<len(equations)-330:
+    print(len(equations))
+    keres=equations[i][0]
+    csere=" ".join(equations[i][1:len(equations[i])])    
+    for j in range(len(equations)):
+        if keres in equations[j][1:len(equations[j])]:
+            aktindex=equations[j].index(keres)
+            del(equations[j][aktindex])
+            if isinstance(csere, str):
+                csere=csere.split()
+            for k in range(len(csere) - 1, -1, -1):
+                equations[j].insert(aktindex,csere[k])
+            equations[j].insert(aktindex,'(')    
+            equations[j].insert(aktindex+len(csere)+1,')')    
+            #print(keres,csere,equations[j],aktindex)        
+            #equations2.append(equations[j])
+            f2.write(f'{"".join(equations[j][1:len(equations[j])])} -> {equations[j][0]}\n')
+    del(equations[i])
 
-for i in range(len(equations)-1, -1, -1):
-    print(equations[i])
-    del equations[i]
-
-print(len(equations))
+f2.close()

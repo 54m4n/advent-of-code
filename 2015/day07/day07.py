@@ -62,10 +62,43 @@ for i in range(len(equations)):
 #print(res)
 #[['b', 44430], ['c', 0]]
 
-for i in range(len(equations)):
-    for j in range(len(res)):
-        keres=res[j][0]
-        csere=equations[i][1:len(equations[i])]
-        if keres in csere:
-            aktindex=csere.index(keres)            
-            print(keres,csere,aktindex,res[j][1])
+
+
+while len(res) < 339:
+    i = 0
+    while i<len(equations):
+        csere=equations[i][1:]        
+        valtozo=equations[i][0]
+        talalat=False
+
+        for j in range(len(res)):
+            keres = res[j][0]
+            if keres in csere:
+                aktindex = csere.index(keres)
+                csere[aktindex] = str(res[j][1])  # számként menjen be!
+                express = ''.join(csere)
+                if express.startswith('~'):
+                    express = f"(~{express[1:]}) & 0xFFFF"
+                try:
+                    ex = eval(express)
+                except:
+                    ex = None
+
+                if ex is not None:
+                    res.append([valtozo, ex])
+                    del equations[i]
+                    talalat = True
+                    break  # kilépünk a belső for-ból, mert már feldolgoztuk ezt az egyenletet
+
+        if not talalat:
+            i += 1  # csak akkor lépünk tovább, ha nem töröltünk sort
+c=0
+
+for i in range(len(res)):
+    print(res[i])
+    c=c+res[i][1]
+print(c)
+
+print(res.sort())
+#try:
+#signal a: 35966 (too hight)

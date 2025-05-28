@@ -26,7 +26,7 @@ f=open(f'{path}{os.sep}day07-input.txt')
 equations =	{}
 print('-----------')
 
-for l  in f:
+for l in f:
     if 'NOT' in l:
         equations[l.split()[3]]=['~',l.split()[1]]
     elif 'OR' in l:        
@@ -42,8 +42,16 @@ for l  in f:
           
 f.close()
 
-#pprint.pprint(equations.keys())
-#pprint.pprint(equations.values())
-#pprint.pprint(equations.items())
+def ksearch(searchfor):
+    res=[]
+    for key, value in equations.items():
+        if searchfor in value:
+            if any(v == searchfor for v in value):
+                res.append([key,value])
+    return res
 
-print(type(filter(lambda i: 'b' in i[0], equations.items())))
+
+print(ksearch("b"))
+
+
+

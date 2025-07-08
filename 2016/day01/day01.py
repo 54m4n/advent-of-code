@@ -20,7 +20,7 @@ coords=[0,0]
 actvect='n'
 
 allcoords=[]
-allcoords.append(str(coords[0])+','+str(coords[1]))
+#allcoords.append(str(coords[0])+','+str(coords[1]))
 
 for i in range(len(route)):
     dir=route[i][0]

@@ -1,7 +1,6 @@
 import os
 import platform
 
-
 if platform.system()=="Windows":
     os.system('cls')
 else:
@@ -15,4 +14,10 @@ for l in f:
     route=l.split(', ')
 f.close()
 
+coords=[0,0]
+actvect='n'
 
+for i in range(len(route)):
+    dir=route[i][0]
+    actqty=int(route[i][1:])
+    print(dir,actqty)

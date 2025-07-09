@@ -62,8 +62,11 @@ def coorddiff(a,b,c,d):
     else:
         x1=a
         x2=c
-
     return
 
 
-print(coorddiff(4,0,4,-4))
+#print(coorddiff(4,0,4,-4))
+
+
+for i in range(0,-4,-1):
+    print(i)

@@ -19,45 +19,51 @@ coords=[0,0]
 #   R4, R4, L1, R3, L5, R2, R5,
 actvect='n'
 
-allcoords=[]
+
 #allcoords.append(str(coords[0])+','+str(coords[1]))
+
+allcoords=[]
 
 for i in range(len(route)):
     dir=route[i][0]
-    print(f'{i}\t{coords}')
     actqty=int(route[i][1:])
     if (actvect=='n' and dir=='R') or (actvect=='s' and dir=='L'):
         # x+
         coords[0]=coords[0]+actqty
-        dif=abs(abs(coords[0])-abs(actqty))
-        for j in range(0,dif):
-            actval=coords[0]+j
-            allcoords.append(str(actval)+','+str(coords[1]))
-        changeto='e'    
+        changeto='e'
+
     if (actvect=='n' and dir=='L') or (actvect=='s' and dir=='R'):
         # x-
         coords[0]=coords[0]+(actqty*-1)        
-        dif=abs(abs(coords[0])-abs(actqty))
-        for j in range(0,dif):
-            actval=coords[0]+(j*-1)
-            allcoords.append(str(actval)+','+str(coords[1]))
         changeto='w'
+
     if (actvect=='e' and dir=='R') or (actvect=='w' and dir=='L'):
         # y-
         coords[1]=coords[1]+(actqty*-1)        
-        dif=abs(abs(coords[1])-abs(actqty))
-        for j in range(0,dif):
-            actval=coords[1]+(j*-1)
-            allcoords.append(str(coords[0])+','+str(actval))
         changeto='s'
+
     if (actvect=='e' and dir=='L') or (actvect=='w' and dir=='R'):
         # y+
         coords[1]=coords[1]+actqty
-        dif=abs(abs(coords[1])-abs(actqty))
-        for j in range(0,dif):
-            actval=coords[1]+j
-            allcoords.append(str(coords[0])+','+str(actval))
         changeto='n'
+
     actvect=changeto
+    allcoords.append(coords.copy())
+    
 
 print(abs(coords[0])+abs(coords[1]))
+
+# [4,0], [4,-4], [5,-4], [5,-7]
+
+def coorddiff(a,b,c,d):
+    if a==c:
+        y1=b
+        y2=d
+    else:
+        x1=a
+        x2=c
+
+    return
+
+
+print(coorddiff(4,0,4,-4))

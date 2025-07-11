@@ -114,11 +114,11 @@ def coorddiff(a,b,c,d):
     
     return interm
 
-
 print(coorddiff(4,-4,4,-1))
 
 a=-4
 b=-1
 
-if a<b:
-    print(a)
+#ha mindketto negativ: a kisebbik negativtol a nagyobbig negativig megyunk, a step: +1
+for i in range(a+1,b,1):
+    print(i)

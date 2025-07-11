@@ -51,11 +51,12 @@ for i in range(len(route)):
     allcoords.append(coords.copy())
     
 
-print(abs(coords[0])+abs(coords[1]))
+# print(abs(coords[0])+abs(coords[1]))
 
 # [4,0], [4,-4], [5,-4], [5,-7]
 
 def coorddiff(a,b,c,d):
+    interm=[]
     print(a,b,c,d)
     if a==c:
         diff=abs(b-d)
@@ -107,20 +108,17 @@ def coorddiff(a,b,c,d):
         else:
             start=a
             stop=c
+        
     for j in range(start,stop,step):
-        print(j,end=' ')
-    return diff, start, stop, step
+        interm.append(j)        
+    
+    return interm
 
 
 print(coorddiff(4,-4,4,-1))
 
-""" 
-for i in range(0,len(allcoords),2):
-    try:
-        x1=allcoords[i][0]
-        y1=allcoords[i][1]
-        x2=allcoords[i+1][0]
-        y2=allcoords[i+1][1]
-        print(coorddiff(x1,y1,x2,y2))
-    except:
-        pass """
+a=-4
+b=-1
+
+if a<b:
+    print(a)

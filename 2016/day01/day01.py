@@ -57,7 +57,7 @@ for i in range(len(route)):
 
 def coorddiff(a,b,c,d):
     interm=[]
-    print(a,b,c,d)
+    #print(a,b,c,d)
     if a==c:
         diff=abs(b-d)
         #ha mindketto negativ: akkor kisebb negativtol a nagyobb negativig -1esevel
@@ -114,11 +114,59 @@ def coorddiff(a,b,c,d):
     
     return interm
 
-print(coorddiff(4,-4,4,-1))
+#print(coorddiff(4,-4,4,-1))
 
-a=-4
+
+#ha mindketto negativ: a kisebbik negativ+1-tol a nagyobbig negativig megyunk, a step: +1
+a=-1
+b=-4
+print(a,b)
+if a<0 and b<0:
+    if a<b:
+        start=a+1
+        stop=b
+        step=1
+    if b<a:
+        start=b
+        stop=a
+        step=1
+for i in range(start,stop,step):
+    print(i,end=' ')
+print()
+
+
+
+#ha az egyik negativ, a masik pozitiv, akkor a negativ+1-tol megyunk a pozitiv fele, step: +1
+a=5
 b=-1
 
-#ha mindketto negativ: a kisebbik negativtol a nagyobbig negativig megyunk, a step: +1
-for i in range(a+1,b,1):
+if ((a<0 and b>=0) or (a>=0 and b<0)):
+    if a<0:
+        start=a
+        stop=b
+        step=1
+    else:
+        start=b
+        stop=a
+        step=1
+
+print('---')
+for i in range(start+1,stop,step):
+    print(i)
+
+#ha mindketto pozitiv, a kisebbik pozitivtol megyunk a nagyobbikhoz, step: +1
+a=5
+b=2
+if ((a<0 and b>=0) or (a>=0 and b<0)):
+    if a<0:
+        start=a
+        stop=b
+        step=1
+    else:
+        start=b
+        stop=a
+        step=1
+
+print('---')
+for i in range(start+1,stop,step):
     print(i)

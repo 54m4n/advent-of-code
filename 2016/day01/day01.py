@@ -117,25 +117,17 @@ def coorddiff(a,b,c,d):
 #print(coorddiff(4,-4,4,-1))
 
 
-#ha mindketto negativ: a kisebbik negativ+1-tol a nagyobbig negativig megyunk, a step: +1
+#ha mindketto negativ
 a=-1
 b=-4
 print(a,b)
 if a<0 and b<0:
-    if a<b:
-        start=a+1
-        stop=b
-        step=1
-    if b<a:
-        start=b
-        stop=a
-        step=1
-for i in range(start,stop,step):
-    print(i,end=' ')
-print()
+    for i in range(a,b,-1):
+        print(i,end=' ')
+    print()
 
 
-
+'''
 #ha az egyik negativ, a masik pozitiv, akkor a negativ+1-tol megyunk a pozitiv fele, step: +1
 a=5
 b=-1
@@ -170,3 +162,4 @@ if ((a<0 and b>=0) or (a>=0 and b<0)):
 print('---')
 for i in range(start+1,stop,step):
     print(i)
+'''

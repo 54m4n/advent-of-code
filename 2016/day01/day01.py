@@ -50,9 +50,6 @@ for i in range(len(route)):
     actvect=changeto
     allcoords.append(coords.copy())
     
-print(allcoords[0])
-print(allcoords[1])
-
 # [4,0], [4,-4], [5,-4], [5,-7]
 
 def coorddiff(x1,y1,x2,y2):
@@ -67,16 +64,26 @@ def coorddiff(x1,y1,x2,y2):
         b=x2
     if a>b:
         for i in range(a-1,b,-1):
-            print(i,end=' ')
-        print()
+            interm.append([stat,i])
     if a<b:
         for i in range(a+1,b,1):
-            print(i,end=' ')
-        print()
-   
+            interm.append([i,stat])
+    return interm
 
+allc2=[]
 
-print(coorddiff(4,0,4,-4))
-
-
-
+for i in range(len(allcoords)):
+    try:
+        x1=allcoords[i][0]
+        y1=allcoords[i][1]
+        x2=allcoords[i+1][0]
+        y2=allcoords[i+1][1]
+        for j in range(len(coorddiff(x1,y1,x2,y2))):
+            sztring=str(coorddiff(x1,y1,x2,y2)[j]).replace('[','').replace(']','')
+            
+            if sztring not in allc2:
+                allc2.append(sztring)
+            else:
+                print(sztring)
+    except:
+        pass

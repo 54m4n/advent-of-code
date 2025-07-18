@@ -50,116 +50,33 @@ for i in range(len(route)):
     actvect=changeto
     allcoords.append(coords.copy())
     
-
-# print(abs(coords[0])+abs(coords[1]))
+print(allcoords[0])
+print(allcoords[1])
 
 # [4,0], [4,-4], [5,-4], [5,-7]
 
-def coorddiff(a,b,c,d):
+def coorddiff(x1,y1,x2,y2):
     interm=[]
-    #print(a,b,c,d)
-    if a==c:
-        diff=abs(b-d)
-        #ha mindketto negativ: akkor kisebb negativtol a nagyobb negativig -1esevel
-        if b<0 and d<0:
-            if abs(b)<abs(d):
-                start=b
-                stop=d
-            else:
-                start=d
-                stop=b
-            step=-1
-        elif (b<0 and d>=0) or (d<0 and b>=0):
-            if b>=0:
-                start=b
-                stop=d
-            else:
-                start=d
-                stop=b
-        else:
-            if b<d:
-                start=b
-                stop=d
-            else:
-                start=d
-                stop=b
-            step=-1
-    else:
-        diff=abs(a-c)
-        if a<0 and c<0:
-            if a<c:
-                start=a
-                stop=c
-            else:
-                start=c
-                stop=a
-            step=-1
-        elif (a<0 and c>=0) or (a<0 and c>=0):
-            if a>=0:
-                start=a
-                stop=c
-            else:
-                start=c
-                stop=a
-            step=-1
-        if a<c:
-            start=a
-            stop=c
-        else:
-            start=a
-            stop=c
-        
-    for j in range(start,stop,step):
-        interm.append(j)        
-    
-    return interm
+    if x1==x2:
+        stat=x1
+        a=y1
+        b=y2
+    if y1==y2:
+        stat=y1
+        a=x1
+        b=x2
+    if a>b:
+        for i in range(a-1,b,-1):
+            print(i,end=' ')
+        print()
+    if a<b:
+        for i in range(a+1,b,1):
+            print(i,end=' ')
+        print()
+    print('----------')
 
-#print(coorddiff(4,-4,4,-1))
+   
+print(coorddiff(4,-1))
 
 
-#ha mindketto negativ
-a=-1
-b=-4
-print(a,b)
-if a<0 and b<0:
-    for i in range(a,b,-1):
-        print(i,end=' ')
-    print()
 
-
-'''
-#ha az egyik negativ, a masik pozitiv, akkor a negativ+1-tol megyunk a pozitiv fele, step: +1
-a=5
-b=-1
-
-if ((a<0 and b>=0) or (a>=0 and b<0)):
-    if a<0:
-        start=a
-        stop=b
-        step=1
-    else:
-        start=b
-        stop=a
-        step=1
-
-print('---')
-for i in range(start+1,stop,step):
-    print(i)
-
-#ha mindketto pozitiv, a kisebbik pozitivtol megyunk a nagyobbikhoz, step: +1
-a=5
-b=2
-if ((a<0 and b>=0) or (a>=0 and b<0)):
-    if a<0:
-        start=a
-        stop=b
-        step=1
-    else:
-        start=b
-        stop=a
-        step=1
-
-print('---')
-for i in range(start+1,stop,step):
-    print(i)
-'''

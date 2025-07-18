@@ -73,10 +73,10 @@ def coorddiff(x1,y1,x2,y2):
         for i in range(a+1,b,1):
             print(i,end=' ')
         print()
-    print('----------')
-
    
-print(coorddiff(4,-1))
+
+
+print(coorddiff(4,0,4,-4))
 
 
 

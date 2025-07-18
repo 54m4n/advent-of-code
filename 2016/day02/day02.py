@@ -29,21 +29,16 @@ x=1
 y=1
 code=""
 for i in range(len(rows)):
-    print(f'start: {keypad[x][y]}')
     actstr=str(rows[i]).replace("['","").replace("']","")    
     for j in range(len(actstr)):
         if actstr[j]=='U' and x!=0:
             x=x-1
-            print(f'up: {keypad[x][y]}')
         if actstr[j]=='D' and x!=2:
             x=x+1
-            print(f'down: {keypad[x][y]}')
         if actstr[j]=='L' and y!=0:
             y=y-1
-            print(f'left: {keypad[x][y]}')
         if actstr[j]=='R' and y!=2:
             y=y+1
-            print(f'right: {keypad[x][y]}')
     code=code+str(keypad[x][y])
     
 

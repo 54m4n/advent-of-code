@@ -9,7 +9,7 @@ else:
     
 '''     
 Operator	Description	    Syntax
-&	        Bitwise AND	    x & y
+&           Bitwise AND	    x & y
 |	        Bitwise OR	    x | y
 ~	        Bitwise NOT	    ~x
 ^	        Bitwise XOR	    x ^ y
@@ -44,45 +44,61 @@ for l  in f:
 
 f.close()
 
-
 '''
-NOT: ['dr', '~', 'dq']  
-OR/AND: ['dr', '|&', 'dq'] 
-0
+['dr', '~', 'dq']      
+['kh', 'kg', '|', 'kf']
+['eq', 'ep', '|', 'eo']
+['b', '44430']
 '''
 
-equations2=[]
+#megnezzuk, hogy hany kezdeti gecis ertek van
+res=[]
+for i in range(len(equations)):
+    val=equations[i][0]
+    equ="".join(equations[i][1:len(equations[i])])
+    if equ.isnumeric():
+        res.append([val,int(equ)])
 
-i=0
+#print(res)
+#[['b', 44430], ['c', 0]]
+
+
+
+while len(res) < 339:
+    i = 0
+    while i<len(equations):
+        csere=equations[i][1:]        
+        valtozo=equations[i][0]
+        talalat=False
+
+        for j in range(len(res)):
+            keres = res[j][0]
+            if keres in csere:
+                aktindex = csere.index(keres)
+                csere[aktindex] = str(res[j][1])  # számként menjen be!
+                express = ''.join(csere)
+                if express.startswith('~'):
+                    express = f"(~{express[1:]}) & 0xFFFF"
+                try:
+                    ex = eval(express)
+                except:
+                    ex = None
+
+                if ex is not None:
+                    res.append([valtozo, ex])
+                    del equations[i]
+                    talalat = True
+                    break  # kilépünk a belső for-ból, mert már feldolgoztuk ezt az egyenletet
+
+        if not talalat:
+            i += 1  # csak akkor lépünk tovább, ha nem töröltünk sort
 c=0
-while len(equations)>300:
-    actresult=equations[i][0]
-    acteq=equations[i][1:]
-    acteq.insert(0,'(')
-    acteq.insert(len(acteq),')')
-    for j in range(len(equations)):
-        if j!=i:
-            if actresult in equations[j]:
-                actindex=equations[j].index(actresult)
-                equations[j].pop(actindex)            
-                for k in range(len(acteq)):
-                    equations[j].insert(actindex,acteq[k])
-                    actindex=actindex+1
-                print(actresult,equations[j])
-    equations.pop(i)
-    
-'''
-TODO: nem lesz ez rossz, csak kezdeni kell valamit a szajbabaszott actresult valtozoval, hogy ne fassagot helyeettesitsen be a masodik korben
-vaaaaaaagy ugy kell majd megkurni, hogy az elso pl dr valtozot mindenhol lecserelni aztan kitorolni a faszba es igy tovabb
-'''
 
-print('---------------')
+for i in range(len(res)):
+    print(res[i])
+    c=c+res[i][1]
+print(c)
 
-'''
-f2=open(f'{path}{os.sep}test.txt','w')
-f2.write(str(equations))
-f2.close()
-'''
-'''
-print(equations2[0],len(equations2))
-'''
+print(res.sort())
+#try:
+#signal a: 35966 (too hight)

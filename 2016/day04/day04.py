@@ -31,14 +31,18 @@ def top5order(s):
             uniq.append([s[i],s.count(s[i])])
     uniq=sorted(uniq, key=lambda x: -x[1])
     del(uniq[5:len(uniq)])
-    print(uniq)
     
+    for i in range(len(uniq)):
+        print(uniq[i][0],uniq[i][1])
+
+
     us=""    
     for i in range(5):
         us=us+uniq[i][0]
     return us
 
 print(top5order(s))
+
 
 '''
 c=0

@@ -33,7 +33,7 @@ def top5order(s):
     del(uniq[5:len(uniq)])
     
     for i in range(len(uniq)):
-        print(uniq[i][0],uniq[i][1])
+        print(uniq[i][0],uniq[i][1],ord(uniq[i][0]))
 
 
     us=""    

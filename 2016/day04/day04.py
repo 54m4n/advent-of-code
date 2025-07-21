@@ -22,21 +22,19 @@ for l in f:
     rooms.append([encs,sectorid,checksum])
 f.close()
 
-#[syiua]
-#s="dkqjcbctfqwudwppafgukip"
-#fkqbokxqflkxi ------------- problemas
-s="fkqbokxqflkxi"
+s="fkqbokxqflkxiyflexwxoalrppzxsbkdboerkqabsbilmjbkq" #bkxlq
 
 def top5order(s):
-    s=sorted(s)
     uniq=[]
     for i in range(len(s)):
         if not any(s[i] in uniq for uniq in uniq):
             uniq.append([s[i],s.count(s[i])])
     uniq=sorted(uniq, key=lambda x: -x[1])
-    us=""
+    del(uniq[5:len(uniq)])
+    print(uniq)
     
-    for i in range(len(uniq)):
+    us=""    
+    for i in range(5):
         us=us+uniq[i][0]
     return us
 
@@ -51,7 +49,4 @@ for i in range(len(rooms)):
     
 print(c)
     
-#947 - too low
-#301 - too low
-
 '''

@@ -41,4 +41,13 @@ def top5order(s):
         us=us+uniq[i][0]
     return uniq
 
-print(top5order(s))
+order=top5order(s)
+
+
+for i in range(len(order)):
+    maxsrsz=int(order[i][1])
+    maxord=int(order[i][1])
+    for j in range(len(order)):
+        if order[j]
+
+

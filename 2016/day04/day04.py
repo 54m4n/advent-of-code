@@ -24,6 +24,7 @@ f.close()
 
 s="fkqbokxqflkxiyflexwxoalrppzxsbkdboerkqabsbilmjbkq" #bkxlq
 
+
 def top5order(s):
     uniq=[]
     for i in range(len(s)):
@@ -34,23 +35,10 @@ def top5order(s):
     
     for i in range(len(uniq)):
         print(uniq[i][0],uniq[i][1],ord(uniq[i][0]))
-
-
+ 
     us=""    
     for i in range(5):
         us=us+uniq[i][0]
-    return us
+    return uniq
 
 print(top5order(s))
-
-
-'''
-c=0
-
-for i in range(len(rooms)):
-    if (str(' '.join(sorted(rooms[i][2])).replace(' ','')==top5order(rooms[i][2]))):
-        c=c+1
-    
-print(c)
-    
-'''

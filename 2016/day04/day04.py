@@ -51,10 +51,12 @@ j=0
 while j!=4:
     maxord=int(ord(order[j][0]))
     maxsrsz=int(order[j][1])    
+    print('-----------------')
     for i in range(len(order)-1):
-        if order[i][1]==maxsrsz and int(ord(order[i][0]))<maxord:
+        print(f'-> {i,maxord,maxsrsz,ord(order[i][0]),order[i][1],order}')
+        if order[i][1]==maxsrsz and int(ord(order[i][0]))<maxord:            
             total.insert(j,order[i][0])
-            order.pop(i)
+            del order[i]
     j=j+1
 
 

@@ -44,10 +44,20 @@ def top5order(s):
 order=top5order(s)
 
 
-for i in range(len(order)):
-    maxsrsz=int(order[i][1])
-    maxord=int(order[i][1])
-    for j in range(len(order)):
-        if order[j]
+
+total=[]
+j=0
+
+while j!=4:
+    maxord=int(ord(order[j][0]))
+    maxsrsz=int(order[j][1])    
+    for i in range(len(order)-1):
+        if order[i][1]==maxsrsz and int(ord(order[i][0]))<maxord:
+            total.insert(j,order[i][0])
+            order.pop(i)
+    j=j+1
 
 
+
+
+print(total)

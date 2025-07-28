@@ -22,7 +22,7 @@ for l in f:
     rooms.append([encs,sectorid,checksum])
 f.close()
 
-s="fkqbokxqflkxiyflexwxoalrppzxsbkdboerkqabsbilmjbkq" #bkxlq
+#s="fkqbokxqflkxiyflexwxoalrppzxsbkdboerkqabsbilmjbkq" #bkxlq
 
 
 def top5order(s):
@@ -32,34 +32,28 @@ def top5order(s):
             uniq.append([s[i],s.count(s[i])])
     uniq=sorted(uniq, key=lambda x: -x[1])
     del(uniq[5:len(uniq)])
-    
-    for i in range(len(uniq)):
-        print(uniq[i][0],uniq[i][1],ord(uniq[i][0]))
- 
-    us=""    
-    for i in range(5):
-        us=us+uniq[i][0]
     return uniq
 
-order=top5order(s)
+c=0
 
+for k in range(len(rooms)):
+    order=top5order(rooms[k][0])
+    top=[]
+    topstr=""
+    for j in range(5):
+        maxchr=ord(order[0][0])
+        maxord=order[0][1]
+        for i in range(len(order)):
+            if ord(order[i][0])<=maxchr and order[i][1]>=maxord:
+                top=order[i]
+                index=i
+        del(order[index])        
+        topstr=topstr+top[0]
+        #print(order)
+    if topstr==rooms[k][2]:
+        print(f'VALID: {rooms[k][2],topstr,c,int(rooms[k][1])}')
+        c=c+int(rooms[k][1])
+    else:
+        print(f'#####: {rooms[k][2],topstr,c}')
 
-
-total=[]
-j=0
-
-while j!=4:
-    maxord=int(ord(order[j][0]))
-    maxsrsz=int(order[j][1])    
-    print('-----------------')
-    for i in range(len(order)-1):
-        print(f'-> {i,maxord,maxsrsz,ord(order[i][0]),order[i][1],order}')
-        if order[i][1]==maxsrsz and int(ord(order[i][0]))<maxord:            
-            total.insert(j,order[i][0])
-            del order[i]
-    j=j+1
-
-
-
-
-print(total)
+print(c)

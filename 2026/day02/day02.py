@@ -34,9 +34,10 @@ for i in range(len(ex)):
 print(stepsum)    
 
 #--- Part Two ---
-print('--- Part Two --- ')
+print('--- Part Two ---')
 
-ex=["r","v","v","v","b","g"]
+ex=["r","o","y","g","b","v","r","o","y","g","b","v","r","o","y","g","b","v"]
+
 
 dbszam=[]
 dbszam.append(ex.count("r"))
@@ -44,20 +45,19 @@ dbszam.append(ex.count("r"))
 for i in range(len(sorrend)-1,0,-1):
     dbszam.append(ex.count(sorrend[i]))
    
+   
+print(sorrend)
 print(ex)
 print(dbszam)
 
-dist=0
-inc=0
 
-#   1       3       0       1       3       2
-#       5       5       4       5       5
+
+dist=((len(dbszam)-1)*5)-(dbszam.count(0)*1)
+
+sum=0
 
 for i in range(len(dbszam)):
-    if dbszam[i]!=0 and i!=0 and i!=len(dbszam)-1:
-        dist=dist+5
-    else:
-        inc=inc+1
-        dist=dist+(dist-inc)
-    
-print(dist)
+    sum=sum+(dbszam[i]*6)
+
+print(sum-dist)
+

@@ -38,19 +38,15 @@ print('--- Part Two ---')
 
 ex=["r","o","y","g","b","v","r","o","y","g","b","v","r","o","y","g","b","v"]
 
-
 dbszam=[]
 dbszam.append(ex.count("r"))
 
 for i in range(len(sorrend)-1,0,-1):
     dbszam.append(ex.count(sorrend[i]))
-   
-   
+ 
 print(sorrend)
 print(ex)
 print(dbszam)
-
-
 
 dist=((len(dbszam)-1)*5)-(dbszam.count(0)*1)
 

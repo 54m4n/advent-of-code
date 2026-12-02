@@ -41,12 +41,12 @@ print('--- Part Two ---')
 ujsorrend=["r","v","b","g","y","o"]
 
 dbszam=[]
-dbszam.append(["r",ex.count("r")])
-dbszam.append(["v",ex.count("v")])
-dbszam.append(["b",ex.count("b")])
-dbszam.append(["g",ex.count("g")])
-dbszam.append(["y",ex.count("y")])
-dbszam.append(["o",ex.count("o")])
+dbszam.append(ex.count("r"))
+dbszam.append(ex.count("v"))
+dbszam.append(ex.count("b"))
+dbszam.append(ex.count("g"))
+dbszam.append(ex.count("y"))
+dbszam.append(ex.count("o"))
 
 
 

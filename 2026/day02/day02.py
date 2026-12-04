@@ -37,7 +37,6 @@ print(stepsum)
 print('--- Part Two ---')
 
 ex=["v","r","v","b","v","g"]
-
 ujsorrend=["r","v","b","g","y","o"]
 
 dbszam=[]
@@ -51,9 +50,8 @@ print(dbszam)
 sum=0
 
 for i in range(len(dbszam)):
-    if dbszam[i]!=0:
-        sum=sum+dbszam[i]*6
-    else:
-        sum=sum-1
+    sum=sum+dbszam[i]*6
+
+sum=sum-(len(dbszam)-1)
 
 print(sum)

@@ -46,4 +46,14 @@ for i in range(len(ujsorrend)):
     dbszam.append(ex.count(ujsorrend[i]))
 print(dbszam)
 
+#   rvvvbg
 
+sum=0
+
+for i in range(len(dbszam)):
+    if dbszam[i]!=0:
+        sum=sum+dbszam[i]*6
+    else:
+        sum=sum-1
+
+print(sum)

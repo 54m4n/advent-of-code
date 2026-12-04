@@ -39,6 +39,7 @@ print('--- Part Two ---')
 ex=["v","r","v","b","v","g"]
 
 ujsorrend=["r","v","b","g","y","o"]
+ujsorrend=["r","v","b","g","y","o"]
 
 dbszam=[]
 
@@ -46,14 +47,4 @@ for i in range(len(ujsorrend)):
     dbszam.append(ex.count(ujsorrend[i]))
 print(dbszam)
 
-
-
-dist=((len(dbszam)-1)*5)-(dbszam.count(0)*1)
-
-sum=0
-
-for i in range(len(dbszam)):
-    sum=sum+(dbszam[i]*6)
-
-print(sum-dist)
 

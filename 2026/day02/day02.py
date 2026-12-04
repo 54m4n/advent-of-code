@@ -45,13 +45,16 @@ for i in range(len(ujsorrend)):
     dbszam.append(ex.count(ujsorrend[i]))
 print(dbszam)
 
-#   rvvvbg
+
+#   1   3   1   1   0   0
+#   6   17  5   5   
 
 sum=0
 
 for i in range(len(dbszam)):
-    sum=sum+dbszam[i]*6
-
-sum=sum-(len(dbszam)-1)
-
+    if i==1 or i==len(dbszam)-1:
+        sum=sum+dbszam[i]*6
+    elif i!=1:
+        sum=sum+(dbszam[i]*6)-1
+    
 print(sum)

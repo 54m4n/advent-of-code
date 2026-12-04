@@ -39,7 +39,6 @@ print('--- Part Two ---')
 ex=["v","r","v","b","v","g"]
 
 ujsorrend=["r","v","b","g","y","o"]
-ujsorrend=["r","v","b","g","y","o"]
 
 dbszam=[]
 

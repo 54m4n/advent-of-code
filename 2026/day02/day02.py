@@ -36,18 +36,14 @@ print(stepsum)
 #--- Part Two ---
 print('--- Part Two ---')
 
-ex=["r","o","y","g","b","v","r","o","y","g","b","v","r","o","y","g","b","v"]
+ex=["v","r","v","b","v","g"]
 
+ujsorrend=["r","v","b","g","y","o"]
 
 dbszam=[]
-dbszam.append(ex.count("r"))
 
-for i in range(len(sorrend)-1,0,-1):
-    dbszam.append(ex.count(sorrend[i]))
-   
-   
-print(sorrend)
-print(ex)
+for i in range(len(ujsorrend)):
+    dbszam.append(ex.count(ujsorrend[i]))
 print(dbszam)
 
 

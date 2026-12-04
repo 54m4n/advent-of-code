@@ -39,7 +39,7 @@ print('--- Part Two ---')
 ex=["v","r","v","b","v","g"]
 # 33
 
-ex=["g","r","o","o","v","y","y","o","y","o"]
+#ex=["g","r","o","o","v","y","y","o","y","o"]
 # 55
 
 ujsorrend=["r","v","b","g","y","o"]
@@ -55,9 +55,11 @@ print(dbszam)
 #   6   17  5   5   
 
 sum=0
+tmpdbszam=dbszam[0]
 
 for i in range(len(dbszam)):
     sum=sum+(dbszam[i]*6)
+    
         
 
 

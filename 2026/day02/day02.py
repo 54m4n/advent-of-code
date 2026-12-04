@@ -50,7 +50,6 @@ for i in range(len(ujsorrend)):
      dbszam.append(ex.count(ujsorrend[i]))
 print(dbszam)
 
-
 #   1   3   1   1   0   0
 #   6   17  5   5   
 

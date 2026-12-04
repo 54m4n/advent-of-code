@@ -36,11 +36,14 @@ print(stepsum)
 #--- Part Two ---
 print('--- Part Two ---')
 
-ex=["v","r","v","b","v","g"]
+#ex=["v","r","v","b","v","g"]
 # 33
 
 #ex=["g","r","o","o","v","y","y","o","y","o"]
 # 55
+
+
+
 
 ujsorrend=["r","v","b","g","y","o"]
 
@@ -50,17 +53,22 @@ for i in range(len(ujsorrend)):
      dbszam.append(ex.count(ujsorrend[i]))
 print(dbszam)
 
-#   1   3   1   1   0   0
-#   6   17  5   5   
-
+const=6
+dist=0
+defaultdist=0
+dif=0
+actindex=0
 sum=0
-tmpdbszam=dbszam[0]
 
 for i in range(len(dbszam)):
-    sum=sum+(dbszam[i]*6)
-    
-        
+    actindex=i
+    count=(dbszam[i])
+    dist=count*const-(i+1-actindex)
+    defaultdist=count*const
+    kul=abs(defaultdist)-abs(dist)
+    print(defaultdist,dist,kul)
+    sum=((defaultdist+sum)-kul)
 
+sum=sum-1
 
 print(sum)
-

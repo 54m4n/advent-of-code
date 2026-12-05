@@ -1,6 +1,7 @@
 # day02 - szivas
 
 Na ez a resz borzalmasan favago modszerrel lett megoldva es gagyin is de leszarom.
+Kurvajo volt, koszi Bence a logikai helpet :)
 
 ## Feladat:
 Kihozni az inputbol a maximumot, vagyis, hogy a leheto legnagyobb "koltseggel" haladjon a robot, vagyis mindig a leghosszab utat kelljen megtennie a kovetkezo betuig. 

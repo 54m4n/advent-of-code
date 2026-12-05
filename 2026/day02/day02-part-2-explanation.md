@@ -3,7 +3,7 @@
 Na ez a resz borzalmasan favago modszerrel lett megoldva es gagyin is de leszarom.
 
 ## Feladat:
-Kihozni az inputbol a maximumot, vagyis, hogy a leheto legnagyobb "koltseggel" haladjon a robot. 
+Kihozni az inputbol a maximumot, vagyis, hogy a leheto legnagyobb "koltseggel" haladjon a robot, vagyis mindig a leghosszab utat kelljen megtennie a kovetkezo betuig. 
 
 ## Ratyisztani megoldas:
 Ez ugy erheto el, ha az inputot "ujrarendezzuk" koltseg szerint csokkeno sorrendben, ez talalhato az ```ujsorrend``` nevu tombben.

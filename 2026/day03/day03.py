@@ -14,26 +14,31 @@ trees=[]
 maxrow=0
 for i in f:
     trees.append(i.strip())
-    maxrow=maxrow+1
 f.close()
 
-maxrow=maxrow-1
-maxcol=len(trees[0])-1
-print(maxrow,maxcol)
+maxrow=140
+maxcol=140
 
+print("------------")
 
 def cornerfinder(i,j):
-    
-    actchar=""
-    dst=j+1
+    sx=i
+    sy=j
+    aktchar=""
+    while aktchar=="#":
+        if trees[sx][sy]=="#":
+            sy=sy+1
+        if aktchar=="#":
+            aktchar=""    
+            while aktchar=="#":
+                if trees[sx][sy]=="#":
+                    sx=sx+1
 
-    while actchar!="#" and j+dst<len(trees[i]))
-        actchar=trees[i][dst]
-        dst=dst+1
+
+    return i,j
 
 
-    return dst,i,j
-
-
-if trees[0][22]=="#":
-    cornerfinder(i,j)
+for i in range(len(trees)-138):
+    for j in range(len(trees[i])):
+        if trees[i][j]=="#":
+            print(cornerfinder(i,j))

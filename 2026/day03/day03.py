@@ -16,3 +16,9 @@ for i in f:
 f.close()
 
 print("------------")
+
+
+for i in range(len(trees)):
+    for j in range(len(trees[i])):
+        print(trees[i][j],end='')
+    print()

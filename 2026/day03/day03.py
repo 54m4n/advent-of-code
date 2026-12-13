@@ -8,7 +8,7 @@ if platform.system()=="Windows":
 
 path=os.path.dirname(__file__)
 
-f=open(f'{path}{os.sep}day03-input.txt')
+f=open(f'{path}{os.sep}day03-input2.txt')
 
 trees=[]
 for i in f:
@@ -17,11 +17,17 @@ f.close()
 
 print("------------")
 
+#lehet bazmeg ezt pl. rekurzivan kellene megoldani valahogy
+def cornerfinder(i,j):
+
+    return
+
+    
 
 
-
-
-for i in range(len(trees)):
-    for j in range(len(trees[i])):
-        print(trees[i][j],end='')
+for i in range(len(trees)-1): 
+    for j in range(len(trees[i])-1):
+        if trees[i][j]=="#":
+            cornerfinder(i,j)
     print()
+

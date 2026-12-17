@@ -17,5 +17,3 @@ for i in f:
 
 f.close()
 
-)
-

@@ -77,3 +77,5 @@ for i in range(len(trees)-1):
 
 print(fres)
 >>>>>>> 6dbd84981c555740d66474d41ff21b24c7a1483c
+
+print("ok")

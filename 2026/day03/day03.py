@@ -17,5 +17,5 @@ for i in f:
 
 f.close()
 
-print(trees)
+print(trees[0])
 

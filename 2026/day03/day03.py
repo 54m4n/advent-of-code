@@ -8,7 +8,7 @@ if platform.system()=="Windows":
 
 path=os.path.dirname(__file__)
 
-f=open(f'{path}{os.sep}day03-input2.txt')
+f=open(f'{path}{os.sep}day03-input.txt')
 
 trees=[]
 
@@ -19,5 +19,3 @@ f.close()
 
 print(trees)
 
-
-print("ok")

@@ -17,3 +17,17 @@ for i in f:
 
 f.close()
 
+coord=[]
+tmpcoord=[]
+
+
+for i in range(len(trees)):
+    for j in range(len(trees[i])):
+        if trees[i][j]=="#":
+            tmpcoord.append([i,j])
+    coord.insert(i,tmpcoord)
+    tmpcoord=[]
+
+
+print(coord[1])
+

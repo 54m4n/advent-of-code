@@ -29,5 +29,10 @@ for i in range(len(trees)):
     tmpcoord=[]
 
 
+print(coord[0])
 print(coord[1])
+print(coord[2])
 
+
+for i in range(len(coord)):
+    for j in range(len(coord[i])):

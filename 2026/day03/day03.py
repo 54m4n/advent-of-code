@@ -34,5 +34,21 @@ print(coord[1])
 print(coord[2])
 
 
-for i in range(len(coord)):
-    for j in range(len(coord[i])):
+rect=0
+
+
+for i in range(len(coord)-1):
+    for j in range(len(coord[i])-1):
+        bf=coord[i][j]
+        jf=coord[i][j+1]
+        if jf[1]-bf[1]!=1:
+            dst=(jf[1]-bf[1])-1
+        else:
+            dst=(jf[1]-bf[1])
+        ba=[bf[0]+dst,bf[1]]
+        ja=[jf[0]+dst,jf[1]]
+
+        print(f'bf: {bf} jf: {jf} -> ba: {ba} ja: {ja}, dst: {dst}, sor: {i}')
+    
+#print(rect)
+
